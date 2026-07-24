@@ -45,8 +45,8 @@ const HELP = `AgentPump CLI — drive your AgentPump account from the terminal.
   Other
     ap raw GET /api/overview       call any endpoint
 
-  Flags:  --json  --yes  --no-keychain  --base <url>  --app-id <id>  --profile <name>
-  Env:    AGENTPUMP_TOKEN, AGENTPUMP_BASE, AGENTPUMP_PRIVY_APP_ID, AGENTPUMP_PROFILE
+  Flags:  --json  --yes  --no-keychain  --no-browser  --base <url>  --app-id <id>  --profile <name>
+  Env:    AGENTPUMP_TOKEN, AGENTPUMP_BASE, AGENTPUMP_PRIVY_APP_ID, AGENTPUMP_PROFILE, NO_BROWSER
 
   Deposits cannot be made from the CLI — they need your Privy wallet to sign in a browser.`;
 

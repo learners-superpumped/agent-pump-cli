@@ -4,6 +4,7 @@
 // in the user's browser, and the CLI only ever receives its own tokens.
 import { PRIVY, DEVICE_GRANT } from './config.mjs';
 import { die, sleep } from './ui.mjs';
+import { openBrowser } from './browser.mjs';
 
 export async function deviceLogin(config) {
   const H = { 'content-type': 'application/json', 'privy-app-id': config.appId };
@@ -12,7 +13,10 @@ export async function deviceLogin(config) {
     return die(`device authorization failed (${dr.status}): ${(await dr.text()).slice(0, 300)}`);
   }
   const d = await dr.json();
-  console.log(`\nApprove this device in your browser:\n  ${d.verification_uri_complete}\n\n  Code: ${d.user_code}\n`);
+  const url = d.verification_uri_complete;
+  console.log(`\nApprove this device in your browser:\n  ${url}\n\n  Code: ${d.user_code}\n`);
+  // Best-effort convenience — the URL is already shown, so this only ever helps.
+  if (openBrowser(url, { disabled: config.noBrowser })) console.log('Opened your browser.\n');
   process.stdout.write('Waiting for approval...');
 
   let interval = (d.interval || 5) * 1000;

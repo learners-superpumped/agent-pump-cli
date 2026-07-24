@@ -30,9 +30,14 @@ Approve this device in your browser:
 
   Code: XQ3PV-TDZ28
 
+Opened your browser.
 Waiting for approval....
 Signed in as you@example.com · balance $3.00 · 0 agent(s)
 ```
+
+The CLI opens that link for you when it can. It doesn't in a CI job, over SSH, or on a headless
+machine — there the URL is printed to copy. Pass `--no-browser` (or set `NO_BROWSER`) to always
+skip opening.
 
 After that you are done. The access token lasts 15 minutes and the CLI refreshes it silently; the
 refresh token is good for 30 days from last use.
@@ -104,12 +109,13 @@ otherwise discover the hard way:
 
 | Flag | Env | Default |
 |---|---|---|
-| `--base <url>` | `AGENTPUMP_BASE` | `https://agentpump-server.fly.dev` |
+| `--base <url>` | `AGENTPUMP_BASE` | `https://agentpump.app` |
 | `--app-id <id>` | `AGENTPUMP_PRIVY_APP_ID` | the production Privy app |
 | `--profile <name>` | `AGENTPUMP_PROFILE` | `default` — separate credential slots |
 | — | `AGENTPUMP_TOKEN` | overrides stored credentials entirely |
 
-`--json` prints raw responses, `--yes` skips confirmations, `--no-keychain` forces file storage.
+`--json` prints raw responses, `--yes` skips confirmations, `--no-keychain` forces file storage,
+`--no-browser` (or `NO_BROWSER`) never opens a browser on login.
 
 ## License
 

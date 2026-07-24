@@ -1,6 +1,6 @@
 {
   "name": "@agentpump/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Drive your AgentPump account from the terminal — create and tune autonomous trading agents, manage funds, watch the market.",
   "type": "module",
   "bin": {

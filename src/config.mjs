@@ -12,7 +12,9 @@ export const CONFIG_DIR = path.join(os.homedir(), '.agentpump');
 export const PRIVY = 'https://auth.privy.io/api/oauth/v2';
 export const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
 
-const DEFAULT_BASE = 'https://agentpump-server.fly.dev';
+// The public site proxies /api/* to the API server (Next.js rewrites), so the CLI talks to the brand
+// domain and stays decoupled from where the backend is hosted.
+const DEFAULT_BASE = 'https://agentpump.app';
 const DEFAULT_APP_ID = 'cmrw3m8xp00ca0clhkmi2vikr';
 
 export function resolveConfig(flags) {
@@ -22,6 +24,7 @@ export function resolveConfig(flags) {
     // Separate credential slots so multiple deployments don't overwrite each other's tokens.
     profile: String(flags.profile || process.env.AGENTPUMP_PROFILE || 'default'),
     useKeychain: process.platform === 'darwin' && !flags['no-keychain'],
+    noBrowser: !!flags['no-browser'],
     // An env token overrides stored credentials entirely (CI, one-off runs).
     envToken: process.env.AGENTPUMP_TOKEN || null,
   };

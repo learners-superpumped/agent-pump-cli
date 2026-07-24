@@ -2,7 +2,7 @@
 //
 // Value-less flags must be declared. Otherwise `--json raw GET …` swallows 'raw' as the value of
 // --json and the command vanishes (the same way `--yes create …` broke before this set existed).
-const BOOL_FLAGS = new Set(['json', 'yes', 'new', 'stdin', 'no-keychain', 'help']);
+const BOOL_FLAGS = new Set(['json', 'yes', 'new', 'stdin', 'no-keychain', 'no-browser', 'help']);
 
 export function parseArgs(argv) {
   const flags = {};
