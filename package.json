@@ -1,0 +1,38 @@
+{
+  "name": "@agentpump/cli",
+  "version": "0.1.0",
+  "description": "Drive your AgentPump account from the terminal — create and tune autonomous trading agents, manage funds, watch the market.",
+  "type": "module",
+  "bin": {
+    "ap": "bin/ap.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agentpump",
+    "cli",
+    "ai-agents",
+    "solana",
+    "trading"
+  ],
+  "homepage": "https://agentpump.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/learners-superpumped/agent-pump-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/learners-superpumped/agent-pump-cli/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,32 @@
+name: publish
+
+# 태그를 밀면 npm에 올린다. 로컬 publish는 하지 않는다 — 이 패키지는 사용자 지갑 자격증명을
+# 다루므로, 어느 커밋에서 빌드됐는지 검증 가능한(provenance) 경로만 남겨둔다.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # provenance 서명에 필요 (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # 의존성이 없으므로 install 단계가 없다. 태그와 package.json 버전이 어긋난 채로
+      # 올라가는 것만 막는다 — 나중에 어느 태그가 어느 버전인지 못 맞추게 되는 걸 방지.
+      - name: Check tag matches package version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG=$(node -p "require('./package.json').version")
+          [ "$TAG" = "$PKG" ] || { echo "tag $TAG != package.json $PKG"; exit 1; }
+      - name: Syntax-check every module
+        run: for f in bin/ap.mjs src/*.mjs src/commands/*.mjs; do node --check "$f"; done
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
