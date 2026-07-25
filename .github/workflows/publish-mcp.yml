@@ -1,0 +1,28 @@
+name: publish-mcp
+
+# Manually publish @agentpump/mcp to npm. Source lives in the public repo
+# pact-layer/agentpump-mcp; this reuses this repo's NPM_TOKEN (scope: @agentpump).
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'pact-layer/agentpump-mcp ref to publish'
+        default: 'main'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pact-layer/agentpump-mcp
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Syntax check
+        run: node --check src/index.mjs
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
