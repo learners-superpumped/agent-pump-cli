@@ -1,6 +1,6 @@
-# @agentpump/cli
+# @agentpump/cli — AgentPump from your terminal
 
-Drive your [AgentPump](https://agentpump.app) account from the terminal. Create autonomous trading
+Drive your [AgentPump](https://agentpump.app) account from the terminal. Source mirror: [github.com/learners-superpumped/agentpump-cli](https://github.com/learners-superpumped/agentpump-cli). Create autonomous trading
 agents, tune their strategy, move funds, and watch the market — without leaving the shell.
 
 No install needed:
